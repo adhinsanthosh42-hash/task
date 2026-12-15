@@ -1,14 +1,4 @@
-### register a user
-# @name register
-POST http://127.0.0.1:8000/api/register/
-Content-Type: application/json
-
-{
-  "username": "taskuser",
-  "password": "ChangeThisPass123!"
-}
-
-### login (register first, or use an existing account)
+### login 
 # @name login
 POST http://127.0.0.1:8000/api/login/
 Content-Type: application/json
@@ -51,3 +41,4 @@ Content-Type: application/json
 ### delete a task
 DELETE http://127.0.0.1:8000/api/tasks/{{createTask.response.body.$.id}}/
 Authorization: Token {{login.response.body.$.token}}
+
