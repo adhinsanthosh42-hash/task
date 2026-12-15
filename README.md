@@ -12,12 +12,14 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Set a local secret key and enable debug mode in PowerShell:
+Set a local secret key and enable debug mode in PowerShell. The settings also read `SECRET_KEY` or `DJANGO_SECRET_KEY` from a `.env` file in the project folder or its parent folder:
 
 ```powershell
 $env:DJANGO_SECRET_KEY = (python -c "import secrets; print(secrets.token_urlsafe(50))")
 $env:DJANGO_DEBUG = "true"
 ```
+
+If you use a `.env` file instead, add `SECRET_KEY=<your-generated-secret>` to it. Keep the file out of Git.
 
 Initialize the database and run the development server:
 
