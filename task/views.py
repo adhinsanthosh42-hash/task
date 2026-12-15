@@ -24,7 +24,15 @@ class TaskListCreateView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        tasks = Task.objects.filter(user=request.user)
+        tasks = Task.objects.filter(user=request.user).order_by("due_date", "id")
+        status = request.query_params.get("status")
+        if status:
+            if status not in Task.Status.values:
+                return Response(
+                    {"status": [f"Invalid status. Choose from: {', '.join(Task.Status.values)}."]},
+                    status=400,
+                )
+            tasks = tasks.filter(status=status)
         return Response(TaskSerializer(tasks, many=True).data)
 
     def post(self, request):

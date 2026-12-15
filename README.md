@@ -37,4 +37,15 @@ python manage.py runserver
 | `GET`, `POST` | `/api/tasks/` | List your tasks or create one |
 | `GET`, `PUT`, `PATCH`, `DELETE` | `/api/tasks/<task_id>/` | Retrieve, update, or delete one of your tasks |
 
+`GET /api/tasks/?status=pending` filters by status; tasks are returned ordered by due date.
+
 Send the returned token with task requests as `Authorization: Token <token>`. Task status can be `pending`, `in_progress`, or `completed`. Example requests are in [`api_docs/project.http`](api_docs/project.http).
+
+
+## Running the tests
+
+```powershell
+python manage.py test
+```
+
+The suite covers registration, login, authentication enforcement, task CRUD, validation, status filtering and per-user isolation.
